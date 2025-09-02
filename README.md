@@ -62,11 +62,11 @@ Make sure your directory structure looks like this:
  smartmeter2025.yaml<br/>
  components/<br/>
 └── dlms/<br/>
-    ├── __init__.py<br/>
-    ├── sensor.py<br/>
-    ├── text_sensor.py<br/>
-    ├── dlms.h<br/>
-    └── dlms.cpp<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    ├── /_/_init/_/_.py<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    ├── sensor.py<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    ├── text_sensor.py<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    ├── dlms.h<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    └── dlms.cpp<br/>
     
 # Hardware installation
 

@@ -51,22 +51,22 @@ This software installation guide assumes some familiarity with ESPHome.
 
 * Clone this repository into your ESPHome config file
 * Edit secrets.yaml and smartmeter2025.yaml 
-* **Don't forget to add your decryption key in meter01.yaml**
+* **Don't forget to add your decryption key in smartmeter2025.yaml**
 * Connect your ESP
 * let esphome install the smartmeter2025.yaml
 * Disconnect the ESP and continue with hardware installation
 
 Make sure your directory structure looks like this:
-
- secrets.yaml
- smartmeter2025.yaml
- components/
-└── dlms/
-    ├── __init__.py
-    ├── sensor.py
-    ├── text_sensor.py
-    ├── dlms.h
-    └── dlms.cpp
+<br/><br/>
+ secrets.yaml<br/>
+ smartmeter2025.yaml<br/>
+ components/<br/>
+└── dlms/<br/>
+    ├── __init__.py<br/>
+    ├── sensor.py<br/>
+    ├── text_sensor.py<br/>
+    ├── dlms.h<br/>
+    └── dlms.cpp<br/>
     
 # Hardware installation
 

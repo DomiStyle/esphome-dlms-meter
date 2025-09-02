@@ -58,16 +58,16 @@ This software installation guide assumes some familiarity with ESPHome.
 
 Make sure your directory structure looks like this:
 
-* secrets.yaml
-* smartmeter2025.yaml
-* components/
-*└── dlms/
-*    ├── __init__.py
-*    ├── sensor.py
-*    ├── text_sensor.py
-*    ├── dlms.h
-*    └── dlms.cpp
-*    
+ secrets.yaml
+ smartmeter2025.yaml
+ components/
+└── dlms/
+    ├── __init__.py
+    ├── sensor.py
+    ├── text_sensor.py
+    ├── dlms.h
+    └── dlms.cpp
+    
 # Hardware installation
 
 * Cut one end of the RJ11 cable and connect wires to pin 1 & 3 **OR** Plug RJ11 into a breakout board
@@ -77,7 +77,7 @@ Make sure your directory structure looks like this:
 | --------- | ------------- | ---------------- | ----------- |
 | 3.3V        | 3V3 | - | 3.3V power |
 | GND      | GND | - | Ground |
-| GPIO01       | RX    | - | Connect RX from the M-Bus board to TX from the ESP |
-| GPIO03    | TX    | - | Connect TX from the M-Bus board to RX from the ESP |
+| GPIO03       | RX    | - | Connect RX from the M-Bus board to TX from the ESP |
+| GPIO01    | TX    | - | Connect TX from the M-Bus board to RX from the ESP |
 | -    | MBUS1    | 3 | Connect M-Bus board to smart meter, polarity does not matter |
 | -    | MBUS2    | 4 | Connect M-Bus board to smart meter, polarity does not matter |

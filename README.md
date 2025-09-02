@@ -39,7 +39,7 @@ A rewrite of the custom component for ESPHome for reading meter data sent by the
 * RJ11 cable
 * M-Bus to UART board (e.g. https://www.mikroe.com/m-bus-slave-click)
 * RJ11 breakout board **or** soldering iron with some wires
-* ESPHome 1.15.0 or newer
+* ESPHome 2025 or newer
 
 # Notes
 

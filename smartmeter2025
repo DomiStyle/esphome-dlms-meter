@@ -1,0 +1,175 @@
+esphome:
+  name: meter01
+  friendly_name: Smart Meter 01
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+# External Component - lokal installiert
+external_components:
+  - source: 
+      type: local
+      path: components
+    components: [dlms]
+
+wifi:
+  ssid: !secret wifi_ssid_iot
+  password: !secret wifi_password_iot
+#  manual_ip:
+#    static_ip: 192.168.x.x
+#    gateway: 192.168.x.x
+#    subnet: 255.255.255.0
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: "xxxCHANGEMExxx"
+
+uart:
+  tx_pin: GPIO03
+  rx_pin: GPIO01
+  baud_rate: 2400
+  rx_buffer_size: 1024
+  id: mbus
+
+# DLMS Component Configuration
+dlms:
+  id: dlms_component
+  uart_id: mbus
+  decryption_key: "xxxCHANGEMExxx"
+  update_interval: 30s
+
+sensor:
+  # Voltage sensors
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.32.7.0.255"
+    name: "meter01_voltage_l1"
+    unit_of_measurement: "V"
+    accuracy_decimals: 1
+    device_class: voltage
+    state_class: measurement
+    
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.52.7.0.255"
+    name: "meter01_voltage_l2"
+    unit_of_measurement: "V"
+    accuracy_decimals: 1
+    device_class: voltage
+    state_class: measurement
+    
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.72.7.0.255"
+    name: "meter01_voltage_l3"
+    unit_of_measurement: "V"
+    accuracy_decimals: 1
+    device_class: voltage
+    state_class: measurement
+
+  # Current sensors
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.31.7.0.255"
+    name: "meter01_current_l1"
+    unit_of_measurement: "A"
+    accuracy_decimals: 2
+    device_class: current
+    state_class: measurement
+    
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.51.7.0.255"
+    name: "meter01_current_l2"
+    unit_of_measurement: "A"
+    accuracy_decimals: 2
+    device_class: current
+    state_class: measurement
+    
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.71.7.0.255"
+    name: "meter01_current_l3"
+    unit_of_measurement: "A"
+    accuracy_decimals: 2
+    device_class: current
+    state_class: measurement
+
+  # Active Power
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.1.7.0.255"
+    name: "meter01_active_power_plus"
+    unit_of_measurement: "W"
+    accuracy_decimals: 0
+    device_class: power
+    state_class: measurement
+    
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.2.7.0.255"
+    name: "meter01_active_power_minus"
+    unit_of_measurement: "W"
+    accuracy_decimals: 0
+    device_class: power
+    state_class: measurement
+
+  # Active Energy
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.1.8.0.255"
+    name: "meter01_active_energy_plus"
+    unit_of_measurement: "Wh"
+    accuracy_decimals: 0
+    device_class: energy
+    state_class: total_increasing
+    
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.2.8.0.255"
+    name: "meter01_active_energy_minus"
+    unit_of_measurement: "Wh"
+    accuracy_decimals: 0
+    device_class: energy
+    state_class: total_increasing
+
+  # Reactive Energy
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.3.8.0.255"
+    name: "meter01_reactive_energy_plus"
+    unit_of_measurement: "varh"
+    accuracy_decimals: 0
+    device_class: energy
+    state_class: total_increasing
+    
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.4.8.0.255"
+    name: "meter01_reactive_energy_minus"
+    unit_of_measurement: "varh"
+    accuracy_decimals: 0
+    device_class: energy
+    state_class: total_increasing
+
+text_sensor:
+  - platform: dlms
+    dlms_id: dlms_component
+    obis_code: "1.0.0.1.0.255"
+    name: "meter01_timestamp"
+
+mqtt:
+  broker: 192.168.x.x
+  id: mqtt_broker
+  username: !secret mqtt_username
+  password: !secret mqtt_password
+  topic_prefix: meter01

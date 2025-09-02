@@ -62,7 +62,7 @@ Make sure your directory structure looks like this:
  smartmeter2025.yaml<br/>
  components/<br/>
 └── dlms/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    ├── /_/_init/_/_.py<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    ├── `__init__.py`<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    ├── sensor.py<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    ├── text_sensor.py<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    ├── dlms.h<br/>

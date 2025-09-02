@@ -1,6 +1,6 @@
 # Overview
 
-A custom component for ESPHome for reading meter data sent by the Kaifa MA309M via M-Bus.
+A rewrite of the custom component for ESPHome for reading meter data sent by the Kaifa MA309M via M-Bus in 2025.
 
 # Features
 
@@ -43,36 +43,41 @@ A custom component for ESPHome for reading meter data sent by the Kaifa MA309M v
 
 # Notes
 
-* Tested with [ESP32-POE](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware) (should work without problems over wifi)
+* Tested with ESP32dev and esphome:2025.8.2
 
 # Software installation
 
 This software installation guide assumes some familiarity with ESPHome.
 
-* Clone this repository into your ESPHome config files: `git clone git@github.com:DomiStyle/esphome-dlms-meter.git`
-* Copy the meter01.example.yaml into your ESPHome config folder and adjust it to your needs
+* Clone this repository into your ESPHome config file
+* Edit secrets.yaml and smartmeter2025.yaml 
 * **Don't forget to add your decryption key in meter01.yaml**
 * Connect your ESP
-* Run `esphome meter01.yaml run` and choose your serial port (or do this via the Home Assistant UI)
+* let esphome install the smartmeter2025.yaml
 * Disconnect the ESP and continue with hardware installation
 
 Make sure your directory structure looks like this:
 
-* config
-  * meter01.yaml
-  * esphome-dlms-meter
-    * The files from this repo (espdm.h, ...)
-
+* secrets.yaml
+* smartmeter2025.yaml
+* components/
+*└── dlms/
+*    ├── __init__.py
+*    ├── sensor.py
+*    ├── text_sensor.py
+*    ├── dlms.h
+*    └── dlms.cpp
+*    
 # Hardware installation
 
-* Cut one end of the RJ11 cable and connect wires to pin 3 & 4 **OR** Plug RJ11 into a breakout board
+* Cut one end of the RJ11 cable and connect wires to pin 1 & 3 **OR** Plug RJ11 into a breakout board
 * Connect everything according to this table:
 
 | **ESP32** | **M-Bus Board**           | **RJ11** | **Notes** |
 | --------- | ------------- | ---------------- | ----------- |
 | 3.3V        | 3V3 | - | 3.3V power |
 | GND      | GND | - | Ground |
-| GPIO4       | RX    | - | Connect RX from the M-Bus board to TX from the ESP |
-| GPIO36    | TX    | - | Connect TX from the M-Bus board to RX from the ESP |
+| GPIO01       | RX    | - | Connect RX from the M-Bus board to TX from the ESP |
+| GPIO03    | TX    | - | Connect TX from the M-Bus board to RX from the ESP |
 | -    | MBUS1    | 3 | Connect M-Bus board to smart meter, polarity does not matter |
 | -    | MBUS2    | 4 | Connect M-Bus board to smart meter, polarity does not matter |
